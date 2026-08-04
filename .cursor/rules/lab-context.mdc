@@ -1,0 +1,55 @@
+---
+description: User stack, hardware limits, and unordered AI goals for this lab
+alwaysApply: true
+---
+
+# Local AI Lab Stack — context
+
+This app is a **control center** for a hybrid local+cloud AI setup — not another chat UI.
+
+## Hardware
+
+- Lenovo IdeaPad Slim 5, Windows 11
+- Intel i7-1355U, 16GB RAM, Intel Iris Xe (no dedicated GPU)
+- Local LLMs: CPU/iGPU only — 7B Q4 usable; 13B+ painful
+- Prefer **hybrid**: cloud for speed/media; small local models for privacy
+
+## Live stack
+
+| Layer | Choice |
+|--------|--------|
+| Front-end | Open WebUI → `localhost:8080` (`conda activate open-webui` → `open-webui serve`) |
+| Agent | OpenManus @ `C:\Users\vtanc\OpenManus` (conda `open_manus`, single-shot) |
+| Bridge | Open WebUI tool **OpenManus Runner** (subprocess → OpenManus → chat) |
+| Inference | Groq `llama-3.3-70b-versatile` primary; Ollama fallback (too slow as primary) |
+| Preset | `ElonGiveMeFastLocalAI` |
+| Local models | `qwen2.5:7b`, `llama3.2`, `llama3.2-vision` (+ LM Studio installed) |
+
+## Known issues
+
+- Groq occasional silence → retry/backoff or OpenRouter fallback
+- Model skips OpenManus for built-in KB tools → force Runner in system prompt; disable unused tools
+
+## User goals (unordered — no priority ranking)
+
+Treat these as a set, not a ranked list. Do not assume order implies importance:
+
+- Manus-style short video + music
+- Great sticker generation
+- Strong research
+- Strong writing
+- Strong coding
+- Grok / Composer-like experience
+- ChatGPT-level images
+
+Each goal has **now / cheap / upgrade** paths in `src/data/goals.ts`. On this laptop, hybrid paths win for video/images/stickers; local is viable for research/writing/coding drafts.
+
+## Priorities (tradeoffs, not goal order)
+
+Cost: low · Speed: high · Privacy: high → hybrid is the honest default.
+
+## When building here
+
+- Keep recommendations honest to Iris Xe / 16GB limits
+- Encode stack truth in `src/data/profile.ts`, goals in `src/data/goals.ts`, catalog in `src/data/catalog.ts`
+- Prefer improving the dashboard/probes/catalog over inventing a second agent UI

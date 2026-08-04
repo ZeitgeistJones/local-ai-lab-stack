@@ -6,7 +6,7 @@ Control center for your hybrid AI setup on the Lenovo IdeaPad Slim 5 (i7-1355U, 
 
 - **Live stack status** — probes Ollama (`:11434`), Open WebUI (`:8080`), and OpenManus path
 - **Hardware + stack profile** — your real machine, Open WebUI ↔ OpenManus bridge, Groq preset
-- **Goals → paths** — video, stickers, research, writing, coding, Grok/Composer, images — each with now / cheap / upgrade lanes
+- **Goals → paths** — video, stickers, research, writing, coding, Grok/Composer, images (unordered; not ranked) — each with now / cheap / upgrade lanes
 - **Price ranges** — $0 → coffee money → serious hobby → hardware leap
 - **Find & download** — Ollama pulls, tools, and APIs that move you toward those goals
 

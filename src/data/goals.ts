@@ -27,6 +27,7 @@ export interface Goal {
   paths: GoalPath[];
 }
 
+/** Unordered set — array order is display-only, not priority. */
 export const goals: Goal[] = [
   {
     id: "video",
